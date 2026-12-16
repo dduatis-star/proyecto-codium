@@ -1,0 +1,9 @@
+{
+    "recommendations": [
+        "saiya.cline",
+        "ms-vscode.vscode-node-debug",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+    ],
+    "unwantedRecommendations": []
+}

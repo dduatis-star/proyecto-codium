@@ -1,0 +1,26 @@
+# Dependencias
+node_modules/
+
+# Entorno y secretos (no subir al repositorio)
+.env
+.env.local
+.env.*.local
+
+# Configuración local de VS Code / VSCodium con secretos o rutas absolutas
+.vscode/*.code-workspace
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build / dist
+dist/
+build/
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+{
+    // Configuración de Cline para este proyecto (referencia del repositorio).
+    // La API KEY no se guarda aquí: se lee de .env (OPENAI_API_KEY) y de
+    // la variable de entorno del sistema para no exponer secretos en Git.
+    "cline.model.provider": "openai",
+    "cline.model.baseUrl": "http://localhost:20128/v1",
+    "cline.model.modelName": "oc/hy4-flash-free",
+    "cline.model.temperature": 0.7,
+    "cline.model.maxTokens": 4000,
+    "cline.enableReasoning": true,
+    "cline.thinkingEffort": "high"
+}
