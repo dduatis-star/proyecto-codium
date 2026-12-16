@@ -1,13 +1,19 @@
 {
   "name": "my-agent",
   "version": "1.0.0",
-  "description": "",
+  "description": "Agente de referencia para VSCodium/Cline con configuración MCP mantenible",
   "main": "index.js",
+  "type": "commonjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "maintenance": "node agent-maintenance.js",
+    "agent": "node agent-maintenance.js",
+    "agent:fix": "node agent-maintenance.js --fix",
+    "agent:json": "node agent-maintenance.js --json"
   },
   "keywords": [],
-  "type": "commonjs",
+  "author": "",
+  "license": "MIT",
   "dependencies": {
     "@cline/sdk": "^0.2.3"
   }
