@@ -39,7 +39,11 @@ Puedes añadir o quitar extensiones editando `.vscode/extensions.json`.
 
 ## Servidores MCP (`mcp.json`)
 
-`mcp.json` está preparado para registrar servidores MCP que Cline pueda usar. Por ahora está vacío (`"servers": {}`). Añade servidores aquí a medida que los integres al proyecto.
+Solo se incluye el MCP **imprescindible** para evitar servidores abiertos que consuman recursos innecesarios:
+
+- **filesystem** (`@modelcontextprotocol/server-filesystem`) — permite a Cline leer y escribir archivos **solo dentro de `/my-agent`**. Es el mínimo necesario para que el agente de código opere sobre el repositorio.
+
+No hay otros servidores MCP activos por defecto. Si necesitas otro (GitHub, Slack, PostgreSQL, etc.), agrégalo en `.vscode/mcp.json` y ejecuta `npm run maintenance` para validar que responde.
 
 ## Primer uso
 
