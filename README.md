@@ -1,6 +1,6 @@
-# Zoo code VSCodium — Configuración de referencia del proyecto
+# Zoo Code VSCodium — Configuración de referencia del proyecto
 
-Este repositorio contiene la configuración base de **VSCodium / VS Code** y **Cline** para el proyecto `my-agent`. Sirve como referencia única para todas las extensiones, ajustes y servidores MCP que se vayan añadiendo al proyecto.
+Este repositorio contiene la configuración base de **VSCodium** y **Cline** para el proyecto `my-agent`. Sirve como referencia única para todas las extensiones, ajustes y servidores MCP que se vayan añadiendo al proyecto.
 
 ## Estructura
 
@@ -10,6 +10,7 @@ Este repositorio contiene la configuración base de **VSCodium / VS Code** y **C
 ├── README.md                # Este archivo
 └── my-agent/                # Proyecto / agente
     ├── .env                 # Variables de entorno (secreto, no subir)
+    ├── .env.example         # Plantilla segura de variables de entorno
     ├── package.json
     ├── package-lock.json
     └── .vscode/
@@ -29,11 +30,13 @@ Este repositorio contiene la configuración base de **VSCodium / VS Code** y **C
 
 ## Extensiones recomendadas (`extensions.json`)
 
-VSCodium / VS Code sugerirá instalar las extensiones listadas en `.vscode/extensions.json` al abrir el workspace. Actualmente incluye:
-- `saiya.cline` — Cline (agente de IA)
-- `ms-vscode.vscode-node-debug` — Depurador de Node.js
+VSCodium sugerirá instalar las extensiones listadas en `.vscode/extensions.json` al abrir el workspace. Actualmente incluye:
+- `saoudrizwan.claude-dev` — Cline (agente de IA)
+- `zoocodeorganization.zoo-code` — Zoo Code (agente de IA)
 - `dbaeumer.vscode-eslint` — ESLint
 - `esbenp.prettier-vscode` — Prettier
+
+> Nota: el depurador de Node.js viene integrado en VSCodium; no se recomienda la extensión antigua `ms-vscode.vscode-node-debug`.
 
 Puedes añadir o quitar extensiones editando `.vscode/extensions.json`.
 
@@ -45,6 +48,13 @@ Solo se incluye el MCP **imprescindible** para evitar servidores abiertos que co
 
 No hay otros servidores MCP activos por defecto. Si necesitas otro (GitHub, Slack, PostgreSQL, etc.), agrégalo en `.vscode/mcp.json` y ejecuta `npm run maintenance` para validar que responde.
 
+## Seguridad
+
+- Nunca commitees claves API. `my-agent/.env` está en `.gitignore` y contiene el secreto local.
+- `my-agent/.vscode/settings.json` no incluye `cline.model.apiKey`; la clave se gestiona fuera del repositorio.
+- La configuración global de VSCodium (`~/.config/VSCodium/User/settings.json`) puede contener secretos; no la copies al repositorio sin limpiarlos.
+- Si una clave se expuso, rotarla inmediatamente.
+
 ## Primer uso
 
 ```bash
@@ -55,9 +65,7 @@ cd <repositorio>
 # Copiar el ejemplo de entorno y configurar tus claves
 cp my-agent/.env.example my-agent/.env   # opcional, si creas el ejemplo
 
-# Abrir en VSCodium / VS Code
-code .
-# o
+# Abrir en VSCodium
 codium .
 ```
 

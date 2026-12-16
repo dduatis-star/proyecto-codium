@@ -1,7 +1,7 @@
 {
     "recommendations": [
-        "saiya.cline",
-        "ms-vscode.vscode-node-debug",
+        "saoudrizwan.claude-dev",
+        "zoocodeorganization.zoo-code",
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode"
     ],

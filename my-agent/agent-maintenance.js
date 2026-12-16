@@ -324,15 +324,15 @@ function checkExtensions() {
     warn('No hay extensiones recomendadas definidas');
   } else {
     ok(`${recs.length} extensión(es) recomendada(s): ${recs.join(', ')}`);
-    if (!recs.includes('saiya.cline')) {
-      warn('Cline (saiya.cline) no está en las recomendaciones');
+    if (!recs.includes('saoudrizwan.claude-dev')) {
+      warn('Cline (saoudrizwan.claude-dev) no está en las recomendaciones');
       if (FIX_MODE) {
-        recs.push('saiya.cline');
+        recs.push('saoudrizwan.claude-dev');
         writeJson(EXTENSIONS_PATH, ext);
-        ok('saiya.cline añadido a las recomendaciones');
+        ok('saoudrizwan.claude-dev añadido a las recomendaciones');
       }
     } else {
-      ok('Cline (saiya.cline) está recomendado');
+      ok('Cline (saoudrizwan.claude-dev) está recomendado');
     }
   }
 
@@ -397,16 +397,16 @@ function checkEnv() {
   }
 }
 
-function checkClineSdk() {
+async function checkClineSdk() {
   section('SDK de Cline (@cline/sdk)');
 
   const sdkPath = path.join(AGENT_DIR, 'node_modules', '@cline', 'sdk');
   if (fs.existsSync(sdkPath)) {
     try {
-      require.resolve('@cline/sdk', { paths: [AGENT_DIR] });
-      ok('@cline/sdk está instalado y resoluble');
+      await import('@cline/sdk');
+      ok('@cline/sdk está instalado e importable');
     } catch (e) {
-      warn('@cline/sdk está en node_modules pero no se puede resolver');
+      warn(`@cline/sdk está en node_modules pero no se puede importar: ${e.message}`);
     }
   } else {
     warn('@cline/sdk no está instalado (npm install)');
@@ -456,7 +456,7 @@ async function main() {
   await checkMcp();
   checkExtensions();
   checkEnv();
-  checkClineSdk();
+  await checkClineSdk();
 
   printReport();
 }
