@@ -1,0 +1,38 @@
+# Reglas de Cline para el proyecto my-agent
+# -----------------------------------------
+# Estas reglas guían el comportamiento de Cline al trabajar en este repositorio.
+# Se aplican automáticamente cuando Cline abre este workspace.
+
+## Alcance del proyecto
+- Este es un proyecto de referencia para VSCodium + Cline + MCP.
+- El agente de mantenimiento (`agent-maintenance.js`) se encarga de validar y reparar la configuración.
+- No modificar archivos fuera de `my-agent/` sin autorización explícita.
+
+## Modelo y endpoint
+- Proveedor: openai (compatible con endpoint local 9router)
+- Base URL: http://localhost:20128/v1
+- Modelo por defecto: oc/hy4-flash-free
+- La API KEY se lee desde .env (OPENAI_API_KEY), nunca desde settings.json.
+
+## MCP activo
+- Único MCP permitido por defecto: filesystem (@modelcontextprotocol/server-filesystem).
+- Alcance del filesystem MCP: únicamente el directorio my-agent/.
+- No agregar otros servidores MCP sin documentar por qué son necesarios.
+
+## Extensiones recomendadas
+- saiya.cline (agente de IA)
+- ms-vscode.vscode-node-debug
+- dbaeumer.vscode-eslint
+- esbenp.prettier-vscode
+
+## Buenas prácticas
+- Antes de commitear, ejecutar `npm run maintenance` para verificar que no hay errores.
+- Si se añaden nuevas dependencias, actualizar package.json y package-lock.json.
+- Nunca commitear .env con claves reales; usar .env.example como plantilla.
+- settings.json debe ser JSON válido (sin comentarios) y no contener claves secretas.
+
+## Comandos útiles
+- npm run maintenance   # validar entorno
+- npm run agent:fix     # reparar automáticamente
+- npm run agent:json    # reporte en JSON
+- node index.js         # verificación rápida de entorno
